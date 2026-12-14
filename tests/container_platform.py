@@ -2,7 +2,18 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-"""Helpers for running single-architecture (amd64-only) images in testcontainers, also on arm64 hosts."""
+"""
+Helpers for running single-architecture (amd64-only) images in testcontainers, also on arm64 hosts.
+
+TODO: remove this module once testcontainers passes the platform to its image pull again.
+Workaround for testcontainers >= 4.15.0, where `DockerClient.create` pulls missing images without
+the `platform` passed through `with_kwargs`, so the host platform is used instead. This fails for
+amd64-only images on arm64 hosts ("no matching manifest for linux/arm64/v8").
+Introduced in https://github.com/testcontainers/testcontainers-python/pull/976.
+
+Once the image is present locally, testcontainers skips its own pull, and still creates the
+container with the configured platform.
+"""
 
 import docker.errors
 from testcontainers.core.container import DockerContainer
@@ -17,13 +28,7 @@ def ensure_image_for_platform(container: DockerContainer, platform: str = AMD64_
     """
     Pull the image of the container for the given platform, if it is not present locally.
 
-    Workaround for testcontainers >= 4.15.0, where `DockerClient.create` pulls missing images without
-    the `platform` passed through `with_kwargs`, so the host platform is used instead. This fails for
-    amd64-only images on arm64 hosts ("no matching manifest for linux/arm64/v8").
-    Introduced in https://github.com/testcontainers/testcontainers-python/pull/976.
-
-    Once the image is present locally, testcontainers skips its own pull, and still creates the
-    container with the configured platform.
+    See the module docstring for why this is needed.
 
     Args:
         container: The container whose image should be pulled. It must be configured with
