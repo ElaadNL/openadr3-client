@@ -13,8 +13,9 @@ except ImportError as e:
     msg = "DataFrame conversion functionality requires the 'pandas' extra. Install it with: pip install 'openadr3-client[pandas]' or the equivalent in your package manager."
     raise ImportError(msg) from e
 
-# Resolution used for datetime and timedelta columns. Microseconds is the pandas 3 default
-# for python datetime/timedelta objects, and matches the precision of the pydantic models.
+# Resolution datetime and timedelta columns are normalized to. Input can arrive in any unit
+# (e.g. ns from numpy or nanosecond strings) and pandera's DateTime defaults to ns, so pin it.
+# Microseconds matches the precision of python datetime/timedelta and the pydantic models.
 DATETIME_UNIT = "us"
 
 

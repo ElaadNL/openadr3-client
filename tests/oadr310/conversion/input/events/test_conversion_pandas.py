@@ -31,8 +31,8 @@ def get_inputs() -> list[pd.DataFrame]:
         pd.DataFrame(
             {
                 "start": [
-                    pd.Timestamp("2023-01-01 00:00:00.000Z").as_unit("us"),
-                    pd.Timestamp("2024-01-01 00:00:00.000Z").as_unit("us"),
+                    pd.Timestamp("2023-01-01 00:00:00.000Z"),
+                    pd.Timestamp("2024-01-01 00:00:00.000Z"),
                 ],
                 "duration": [pd.Timedelta(hours=1), pd.Timedelta(minutes=5)],
                 "randomize_start": [

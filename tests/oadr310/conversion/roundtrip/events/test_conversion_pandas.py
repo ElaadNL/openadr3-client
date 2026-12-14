@@ -17,7 +17,7 @@ def get_original_inputs() -> list[pd.DataFrame]:
         pd.DataFrame(
             {
                 "id": 0,
-                "start": pd.Timestamp("2023-01-01 00:00:00.000Z").as_unit("us"),
+                "start": pd.Timestamp("2023-01-01 00:00:00.000Z"),
                 "duration": pd.Timedelta(hours=1),
                 "randomize_start": pd.Timedelta(minutes=5),
                 "type": "SIMPLE",
@@ -28,8 +28,8 @@ def get_original_inputs() -> list[pd.DataFrame]:
             {
                 "id": [0, 1],
                 "start": [
-                    pd.Timestamp("2023-01-01 00:00:00.000Z").as_unit("us"),
-                    pd.Timestamp("2024-01-01 00:00:00.000Z").as_unit("us"),
+                    pd.Timestamp("2023-01-01 00:00:00.000Z"),
+                    pd.Timestamp("2024-01-01 00:00:00.000Z"),
                 ],
                 "duration": [pd.Timedelta(hours=1), pd.Timedelta(minutes=5)],
                 "randomize_start": [
@@ -44,7 +44,7 @@ def get_original_inputs() -> list[pd.DataFrame]:
             {
                 "id": [0],
                 "start": [
-                    pd.Timestamp("2023-01-01 00:00:00.000Z").as_unit("us"),
+                    pd.Timestamp("2023-01-01 00:00:00.000Z"),
                 ],
                 "duration": [pd.Timedelta(minutes=5)],
                 "type": [
