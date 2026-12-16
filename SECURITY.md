@@ -1,29 +1,59 @@
 <!--
-SPDX-FileCopyrightText: Contributors to openadr3-client <https://github.com/ElaadNL/openadr3-client>
+SPDX-FileCopyrightText: ElaadNL
 
 SPDX-License-Identifier: Apache-2.0
 -->
 
 # Security Policy
 
-Thank you for taking the time to report a vulnerability.
+[![Security Policy](https://img.shields.io/badge/security-disclosure-blue)](../../security/advisories)
 
+This file provides guidance on how to responsibly report security vulnerabilities or concerns for this project.
 
-## Reporting a Vulnerability
+---
 
-If you believe you have found a security vulnerability in this repository, please report it to us through coordinated disclosure.
+## Reporting Security Issues
 
-Please do not report security vulnerabilities through public GitHub issues, discussions, or pull requests.
+ElaadNL is committed to maintaining secure software. We encourage security researchers and ethical hackers to report vulnerabilities responsibly, allowing us to address them before they can be exploited.
 
-Instead, please open a private security advisory [here](https://github.com/ElaadNL/openadr3-client/security/advisories/new)
+If you believe you have found a security vulnerability in this repository or any of the software developed under this project:
 
-Please include as much of the information listed below as you can to help us better understand and resolve the issue:
+- **Do not open a public GitHub issue**
+- Instead, report it privately by sending an email to [security@elaad.nl](mailto:security@elaad.nl). If your report involves sensitive information such as personal data, you can encrypt your communication [using this PGP key](https://elaad.nl/pgp-key.txt).
 
-The type of issue (e.g., buffer overflow, SQL injection, or cross-site scripting)
-Full paths of source file(s) related to the manifestation of the issue
-The location of the affected source code (tag/branch/commit or direct URL)
-Any special configuration required to reproduce the issue
-Step-by-step instructions to reproduce the issue
-Proof-of-concept or exploit code (if possible)
-Impact of the issue, including how an attacker might exploit the issue
-This information will help us triage your report more quickly.
+We aim to acknowledge receipt within three (3) business days.
+
+You can find our full responsible disclosure policy at [https://elaad.nl/responsible-disclosure-policy/](https://elaad.nl/responsible-disclosure-policy/).
+
+---
+
+## Disclosure Policy
+
+We follow the principles of **Coordinated Vulnerability Disclosure (CVD)**. This means:
+
+- Security issues will be validated and fixed responsibly
+- Public disclosure will be made **only after** a fix is available or a timeline has been agreed
+- Credit may be given to reporters upon request
+
+---
+
+## Scope
+
+This policy applies to:
+
+- Any shared repositories maintained under [the ElaadNL GitHub organization](https://github.com/ElaadNL)
+- Associated documentation and test tooling
+
+---
+
+## Out of Scope
+
+- Security issues with third-party dependencies (report upstream if possible)
+- Vulnerabilities in test environments or mock devices
+- Social engineering, physical attacks, or theoretical issues without proof of impact
+
+---
+
+## Thank You
+
+We appreciate responsible security research and thank all contributors who help improve the security and reliability of the project.
